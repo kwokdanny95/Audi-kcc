@@ -349,7 +349,8 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
   padding:16px; background:rgba(8,9,11,.62); -webkit-backdrop-filter:blur(3px); backdrop-filter:blur(3px)}
 .sheet[hidden]{display:none}
 .sheet-in{width:100%; max-width:520px; background:var(--card); border:1px solid var(--line); border-radius:16px;
-  padding:16px; box-shadow:0 20px 50px -20px rgba(0,0,0,.6)}
+  padding:16px; box-shadow:0 20px 50px -20px rgba(0,0,0,.6);
+  max-height:calc(100vh - 32px); overflow-y:auto; overscroll-behavior:contain}
 .sheet-in b{display:block; font-size:13px}
 .sheet-tip{margin:6px 0 10px; font-size:10.5px; color:var(--ink-3); line-height:1.5}
 .sheet-pre{margin:0; max-height:46vh; overflow:auto; padding:11px; border-radius:10px; border:1px solid var(--line);
