@@ -390,6 +390,12 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 .inq-done{margin-top:10px; padding:12px 13px; border-radius:11px; border:1px solid var(--ok);
   background:var(--ok-soft); color:var(--ok); font-size:12px; font-weight:600; line-height:1.55; text-align:center}
 .inq-done b{display:block; margin-bottom:3px; font-size:13px; font-weight:700; letter-spacing:-.01em}
+.inq-acts{display:grid; gap:7px; margin:2px 0 10px}
+.inq-act{display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 10px; border-radius:11px;
+  border:1.5px solid var(--line); background:var(--card); font-size:13px; font-weight:600; text-decoration:none}
+.inq-act:active{background:var(--line-2)}
+.inq-act.primary{background:var(--red); border-color:var(--red); color:#fff}
+.inq-act.primary:active{background:var(--red-hi)}
 </style>
 </head>
 <body>
@@ -587,11 +593,17 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 
 <div class="sheet" id="inqSheet" hidden>
   <div class="sheet-in">
-    <b>문의 내용</b>
-    <p class="sheet-tip">아래 내용을 길게 눌러 ‘복사’한 뒤 카카오톡으로 대니 곽에게 보내 주세요.</p>
+    <b>대니 곽에게 바로 문의하기</b>
+    <p class="sheet-tip">아래 방법 중 편한 것을 누르면 지금 견적 내용이 그대로 채워집니다.<br>성함·연락처를 먼저 입력하시면 더 빠르게 안내드릴 수 있어요. (대니 곽 010-9551-4770)</p>
+    <div class="inq-acts">
+      <a class="inq-act primary" id="inqMail" href="mailto:sungdo_kwok@kcc.co.kr">✉️ 이메일로 보내기</a>
+      <a class="inq-act" id="inqSmsLink" href="sms:01095514770">💬 문자로 보내기</a>
+      <a class="inq-act" id="inqTel" href="tel:01095514770">📞 전화 바로 걸기</a>
+      <button class="inq-act" type="button" id="inqSheetCopy">문의 내용 복사</button>
+    </div>
+    <p class="sheet-tip">보내실 내용은 아래와 같습니다. 필요하면 길게 눌러 직접 복사할 수 있습니다.</p>
     <pre class="sheet-pre" id="inqText"></pre>
     <div class="sheet-row">
-      <button type="button" class="primary" id="inqSheetCopy">복사</button>
       <button type="button" id="inqSheetClose">닫기</button>
     </div>
   </div>
@@ -1167,6 +1179,34 @@ function showInqDone(){
   if(box.scrollIntoView) setTimeout(function(){ box.scrollIntoView({block:'center', behavior:'smooth'}); }, 60);
 }
 
+/* 접수 연결이 매끄럽지 않을 때: 오류 대신 ‘바로 보낼 수 있는 방법’을 연다 */
+function prepInqSheet(){
+  const nm  = (custName  || '').trim();
+  const tel = (custPhone || '').trim();
+  const body = inqLines();
+  const subj = '[아우디 KCC 대니곽] 견적 문의 - ' + (nm || '상담 신청');
+  const mail = el('inqMail');
+  if(mail) mail.href = 'mailto:sungdo_kwok@kcc.co.kr?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+  const smsL = el('inqSmsLink');
+  if(smsL) smsL.href = 'sms:' + ASK_PHONE + '?body=' + encodeURIComponent(body);
+  const telL = el('inqTel');
+  if(telL) telL.href = 'tel:' + ASK_PHONE;
+  const pre = el('inqText');
+  if(pre) pre.textContent = body;
+  return { ready: !!(nm && tel) };
+}
+
+function inqFallback(){
+  const st = prepInqSheet();
+  openInqSheet();
+  toast(st.ready
+    ? '바로 보낼 수 있는 방법을 열어드렸어요. 편한 방법을 눌러주세요.'
+    : '성함·연락처를 넣으시면 더 빠르게 안내드려요. 편한 방법을 눌러 지금 바로 보내실 수도 있어요.');
+}
+
+const inqShowPre = el('inqShow');
+if(inqShowPre) inqShowPre.addEventListener('click', function(){ prepInqSheet(); });
+
 const inqSubmitEl = el('inqSubmit');
 if(inqSubmitEl){
   inqSubmitEl.addEventListener('click', function(){
@@ -1202,15 +1242,11 @@ if(inqSubmitEl){
         window.__inqLast = { status: res.status, body: data, raw: txt.slice(0, 400) };
         const okFlag = String(data.success || '').toLowerCase() === 'true';
         if(res.ok && okFlag){ showInqDone(); toast('상담 신청이 접수되었습니다. 곧 연락드리겠습니다!'); }
-        else {
-          toast('접수에 실패했습니다. ‘문의 내용 복사’ 또는 ‘전화 걸기’를 이용해 주세요.');
-          openInqSheet();
-        }
+        else { inqFallback(); }
       });
     }).catch(function(err){
       window.__inqLast = { error: String(err) };
-      toast('접수에 실패했습니다. ‘문의 내용 복사’ 또는 ‘전화 걸기’를 이용해 주세요.');
-      openInqSheet();
+      inqFallback();
     }).then(function(){
       inqSubmitEl.disabled = false;
       inqSubmitEl.textContent = label;
