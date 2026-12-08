@@ -332,6 +332,13 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 .inq-btn.primary:active{background:var(--red-hi)}
 .inq-btn.kakao{grid-column:1 / -1; background:#FEE500; border-color:#FEE500; color:#191919; font-weight:800}
 .inq-btn.kakao:active{background:#F4DC00; border-color:#F4DC00}
+.inq-qr{display:flex; align-items:center; gap:11px; margin-top:9px; padding:9px 10px; border:1.5px solid var(--line);
+  border-radius:12px; background:#fff; text-decoration:none; color:var(--ink)}
+.inq-qr:active{background:#f6f6f4}
+.inq-qr img{display:block; flex:0 0 auto; width:120px; height:120px; border-radius:6px}
+.inq-qr-tx{display:block; min-width:0}
+.inq-qr-tx b{display:block; font-size:12.5px; font-weight:800; letter-spacing:-.02em; line-height:1.35}
+.inq-qr-tx em{display:block; margin-top:4px; font-size:10.5px; font-style:normal; color:var(--ink-3); line-height:1.5}
 .inq-done{margin:10px 0 0; padding:12px 13px; border-radius:11px; border:1px solid var(--ok);
   background:var(--ok-soft); color:var(--ok); font-size:12px; font-weight:600; line-height:1.55; text-align:center}
 .inq-done b{display:block; margin-bottom:3px; font-size:13px; font-weight:700; letter-spacing:-.01em}
@@ -595,10 +602,14 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
           </div>
           <div class="inq-btns">
             <button class="inq-btn primary" type="button" id="inqSubmit">견적 &amp; 추가할인 상담 신청하기</button>
-            <a class="inq-btn kakao" id="inqKakao" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+            <a class="inq-btn kakao" id="inqKakao" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
             <button class="inq-btn" type="button" id="inqCopy">문의 내용 복사</button>
             <a class="inq-btn" id="inqCall" href="tel:01095514770">전화 걸기</a>
           </div>
+          <a class="inq-qr" id="inqQr" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">
+            <img src="images/kakao-qr.jpg" width="120" height="120" alt="카카오톡 오픈채팅 QR코드" decoding="async">
+            <span class="inq-qr-tx"><b>카카오톡 오픈채팅 QR코드</b><em>PC에서 보고 계시면 휴대폰 카메라로 스캔하세요</em></span>
+          </a>
           <p class="inq-hint" id="inqHint">성함·연락처를 남기고 ‘상담 신청하기’를 누르면 견적 내용이 대니 곽에게 바로 접수됩니다. 카카오톡 상담은 ‘문의 내용 복사’로 내용을 복사한 뒤 붙여넣어 보내주세요. (대니 곽 010-9551-4770)</p>
           <div class="inq-done" id="inqDone" hidden></div>
           <button type="button" class="inq-link" id="inqShow">문의 내용 보기</button>
@@ -619,12 +630,16 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
     <b>대니 곽에게 바로 문의하기</b>
     <p class="sheet-tip">아래 방법 중 편한 것을 누르면 지금 견적 내용이 그대로 채워집니다.<br>카카오톡은 ‘문의 내용 복사’를 먼저 누른 뒤 열어서 붙여넣어 주세요. (대니 곽 010-9551-4770)</p>
     <div class="inq-acts">
-      <a class="inq-act kakao" id="inqKakaoSheet" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+      <a class="inq-act kakao" id="inqKakaoSheet" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
       <a class="inq-act primary" id="inqMail" href="mailto:sungdo_kwok@kcc.co.kr">✉️ 이메일로 보내기</a>
       <a class="inq-act" id="inqSmsLink" href="sms:01095514770">💬 문자로 보내기</a>
       <a class="inq-act" id="inqTel" href="tel:01095514770">📞 전화 바로 걸기</a>
       <button class="inq-act" type="button" id="inqSheetCopy">문의 내용 복사</button>
     </div>
+    <a class="inq-qr" id="inqSheetQr" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">
+      <img src="images/kakao-qr.jpg" width="110" height="110" alt="카카오톡 오픈채팅 QR코드" decoding="async">
+      <span class="inq-qr-tx"><b>카카오톡 오픈채팅 QR코드</b><em>PC에서 보고 계시면 휴대폰 카메라로 스캔하세요</em></span>
+    </a>
     <p class="sheet-tip">보내실 내용은 아래와 같습니다. 필요하면 길게 눌러 직접 복사할 수 있습니다.</p>
     <pre class="sheet-pre" id="inqText"></pre>
     <div class="sheet-row">
@@ -1150,7 +1165,7 @@ function toast(msg){
 }
 
 const ASK_PHONE = '01095514770';
-const KAKAO_CHAT = 'https://open.kakao.com/me/danny100';
+const KAKAO_CHAT = 'https://open.kakao.com/o/gvmYmw0i';
 let custName = store.get('custName', '') || '';
 let custPhone = store.get('custPhone', '') || '';
 
