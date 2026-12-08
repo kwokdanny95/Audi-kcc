@@ -379,6 +379,33 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 .doc-sign{display:flex; justify-content:space-between; gap:10px; margin-top:14px; padding-top:10px; border-top:1px solid var(--line); font-size:10.5px; color:var(--ink-3)}
 .foot{padding:16px 4px 4px; font-size:11px; color:var(--ink-3); line-height:1.6}
 
+/* ── 출고 고객 전용 라운지 ───────────────── */
+.lounge{position:relative; overflow:hidden; margin:16px 0 0; border-radius:var(--r); color:var(--on-dark);
+  background:linear-gradient(152deg,#17191e 0%,#0a0b0e 60%,#08090b 100%);
+  border:1px solid rgba(255,255,255,.1); box-shadow:var(--shadow)}
+.lounge::before{content:""; position:absolute; right:-70px; bottom:-80px; width:230px; height:230px; border-radius:50%;
+  pointer-events:none; background:radial-gradient(closest-side,rgba(187,10,48,.45),rgba(187,10,48,0))}
+.lounge-in{position:relative; padding:16px}
+.lounge-kicker{margin:0; font-family:"Barlow Condensed","Pretendard",sans-serif; font-size:10.5px; font-weight:600;
+  letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.46)}
+.lounge-title{margin:6px 0 0; font-size:18px; font-weight:800; letter-spacing:-.04em; color:#fff}
+.lounge-sub{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:rgba(255,255,255,.6)}
+.lounge-body{display:flex; align-items:center; gap:13px; margin-top:13px}
+.lounge-qr{flex:none; display:block; width:104px; height:104px; padding:5px; border-radius:10px;
+  background:#fff; border:1px solid rgba(255,255,255,.22)}
+.lounge-qr img{display:block; width:100%; height:100%; border-radius:6px}
+.lounge-side{min-width:0; flex:1; display:flex; flex-direction:column; gap:7px}
+.lounge-go{display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 10px; border-radius:11px;
+  background:#FEE500; color:#191919; font-size:13px; font-weight:800; text-decoration:none; letter-spacing:-.02em}
+.lounge-go:active{background:#F4DC00}
+.lounge-hint{margin:0; font-size:10.5px; line-height:1.5; color:rgba(255,255,255,.5)}
+@media (min-width:560px){
+  .lounge-in{padding:20px 22px}
+  .lounge-title{font-size:21px}
+  .lounge-qr{width:124px; height:124px}
+  .lounge-go{font-size:13.5px}
+}
+
 /* ── wide ─────────────────────────────── */
 @media (min-width:760px){
   .hero-in{padding:calc(18px + env(safe-area-inset-top)) 26px 24px;
@@ -603,14 +630,10 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
           </div>
           <div class="inq-btns">
             <button class="inq-btn primary" type="button" id="inqSubmit">견적 &amp; 추가할인 상담 신청하기</button>
-            <a class="inq-btn kakao" id="inqKakao" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+            <a class="inq-btn kakao" id="inqKakao" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
             <button class="inq-btn" type="button" id="inqCopy">문의 내용 복사</button>
             <a class="inq-btn" id="inqCall" href="tel:01095514770">전화 걸기</a>
           </div>
-          <a class="inq-qr" id="inqQr" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">
-            <img src="images/kakao-qr.jpg" width="120" height="120" alt="" decoding="async">
-            <span class="inq-qr-tx"><b>카카오톡 오픈채팅 QR코드</b><em>PC에서 보고 계시면 휴대폰 카메라로 스캔하세요</em></span>
-          </a>
           <p class="inq-hint" id="inqHint">성함·연락처를 남기고 ‘상담 신청하기’를 누르면 견적 내용이 대니 곽에게 바로 접수됩니다. 카카오톡 상담은 ‘문의 내용 복사’로 내용을 복사한 뒤 붙여넣어 보내주세요. (대니 곽 010-9551-4770)</p>
           <div class="inq-done" id="inqDone" hidden></div>
           <button type="button" class="inq-link" id="inqShow">문의 내용 보기</button>
@@ -624,6 +647,24 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
     <p class="foot">정가·기본 프로모션: 아우디코리아 2026년 12월 프로모션표(2026-12-03 기준). 추가 할인과 재고는 변동될 수 있습니다.</p>
   </section>
 
+  <!-- ── 출고 고객 전용 라운지 (1:1 상담과 별개의 공지방·오픈채팅) ── -->
+  <section class="lounge" id="lounge" aria-labelledby="loungeTitle">
+    <div class="lounge-in">
+      <p class="lounge-kicker">Audi KCC · Owners Lounge</p>
+      <h2 class="lounge-title" id="loungeTitle">🏆 아우디 출고 고객 전용 라운지</h2>
+      <p class="lounge-sub">프로모션·신차 소식 공지방 · 출고 고객 오픈채팅 (입장 후 안내 확인)</p>
+      <div class="lounge-body">
+        <a class="lounge-qr" id="loungeQr" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener" aria-label="출고 고객 전용 오픈채팅 QR코드">
+          <img src="images/kakao-qr.jpg" width="104" height="104" alt="" decoding="async">
+        </a>
+        <div class="lounge-side">
+          <a class="lounge-go" id="loungeGo" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">오픈채팅 라운지 입장하기</a>
+          <p class="lounge-hint">PC에서는 QR코드를 휴대폰 카메라로 스캔해 입장하세요</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <div class="sheet" id="inqSheet" hidden>
@@ -631,16 +672,12 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
     <b>대니 곽에게 바로 문의하기</b>
     <p class="sheet-tip">아래 방법 중 편한 것을 누르면 지금 견적 내용이 그대로 채워집니다.<br>카카오톡은 ‘문의 내용 복사’를 먼저 누른 뒤 열어서 붙여넣어 주세요. (대니 곽 010-9551-4770)</p>
     <div class="inq-acts">
-      <a class="inq-act kakao" id="inqKakaoSheet" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
+      <a class="inq-act kakao" id="inqKakaoSheet" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
       <a class="inq-act primary" id="inqMail" href="mailto:sungdo_kwok@kcc.co.kr">✉️ 이메일로 보내기</a>
       <a class="inq-act" id="inqSmsLink" href="sms:01095514770">💬 문자로 보내기</a>
       <a class="inq-act" id="inqTel" href="tel:01095514770">📞 전화 바로 걸기</a>
       <button class="inq-act" type="button" id="inqSheetCopy">문의 내용 복사</button>
     </div>
-    <a class="inq-qr" id="inqSheetQr" href="https://open.kakao.com/o/gvmYmw0i" target="_blank" rel="noopener">
-      <img src="images/kakao-qr.jpg" width="110" height="110" alt="" decoding="async">
-      <span class="inq-qr-tx"><b>카카오톡 오픈채팅 QR코드</b><em>PC에서 보고 계시면 휴대폰 카메라로 스캔하세요</em></span>
-    </a>
     <p class="sheet-tip">보내실 내용은 아래와 같습니다. 필요하면 길게 눌러 직접 복사할 수 있습니다.</p>
     <pre class="sheet-pre" id="inqText"></pre>
     <div class="sheet-row">
@@ -1166,7 +1203,7 @@ function toast(msg){
 }
 
 const ASK_PHONE = '01095514770';
-const KAKAO_CHAT = 'https://open.kakao.com/o/gvmYmw0i';
+const KAKAO_CHAT = 'https://open.kakao.com/me/danny100';
 let custName = store.get('custName', '') || '';
 let custPhone = store.get('custPhone', '') || '';
 
