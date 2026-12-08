@@ -832,17 +832,53 @@ function paintColors(){
 
 /* ── render: 선택 결과 카드 ── */
 /* 차량 사진: 색상별 렌더가 images/colors/<차종>_<외장코드>.jpg 에 있다 */
+const COLOR_IMGS = {
+  a3: ['0E0E','2Y2Y','6Y6Y','H1H1'],
+  a5: ['0E0E','2Y2Y','5U5U','6Y6Y','H3H3'],
+  a6: ['0E0E','2YA2','5UA2','6YA2','9WA2','L5A2','S5A2','S8A2','Z7A2'],
+  a6etron: ['2Y2Y'],
+  a8: ['0E0E','R5R5'],
+  etrongt: ['8R8R'],
+  q3: ['0E0E','1X1X','2D2D','2Y2Y','6Y6Y','N7N7','U8U8'],
+  q4: ['2Y2Y'],
+  q5: ['0E0E','2D2D','2Y2Y','6Y6Y','S5S5'],
+  q7: ['2Y2Y','6Y6Y'],
+  q8: ['2Y2Y','6Y6Y']
+};
+/* 외장코드 → 색상값 (재고 데이터에 있는 것) */
+const HEX_OF = {};
+items.forEach(it => { if(!(it.ext in HEX_OF) && it.extHex) HEX_OF[it.ext] = it.extHex; });
+function rgbOf(hex){
+  const h = (hex || '#8b8f94').replace('#','');
+  return [parseInt(h.slice(0,2),16) || 0, parseInt(h.slice(2,4),16) || 0, parseInt(h.slice(4,6),16) || 0];
+}
+/* 새 색상이 들어와도 같은 색 계열 사진을 보여준다 */
+function nearestRendered(famId, ext){
+  const have = COLOR_IMGS[famId];
+  if(!have || !have.length) return null;
+  if(have.indexOf(ext) >= 0) return ext;
+  const want = rgbOf(HEX_OF[ext]);
+  let best = have[0], bestD = Infinity;
+  have.forEach(code => {
+    const c = rgbOf(HEX_OF[code]);
+    const d = (c[0]-want[0])**2 * 0.30 + (c[1]-want[1])**2 * 0.55 + (c[2]-want[2])**2 * 0.15;
+    if(d < bestD){ bestD = d; best = code; }
+  });
+  return best;
+}
 function photoFor(fam, ext){
   if(!fam || !fam.img) return null;
-  return 'images/colors/' + fam.id + '_' + ext + '.jpg';
+  const code = nearestRendered(fam.id, ext);
+  if(!code) return fam.img;
+  return 'images/colors/' + fam.id + '_' + code + '.jpg';
 }
 const preloaded = {};
 function preloadColors(famId){
   if(!famId || preloaded[famId]) return;
   preloaded[famId] = 1;
-  (byFam[famId] || []).forEach(r => {
+  (COLOR_IMGS[famId] || []).forEach(code => {
     const im = new Image();
-    im.src = 'images/colors/' + famId + '_' + r.ext + '.jpg';
+    im.src = 'images/colors/' + famId + '_' + code + '.jpg';
   });
 }
 
