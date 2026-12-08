@@ -330,6 +330,12 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
   text-decoration:none; font-family:inherit; cursor:pointer}
 .inq-btn.primary{grid-column:1 / -1; background:var(--red); border-color:var(--red); color:#fff}
 .inq-btn.primary:active{background:var(--red-hi)}
+.inq-btn.kakao{grid-column:1 / -1; background:#FEE500; border-color:#FEE500; color:#191919; font-weight:800}
+.inq-btn.kakao:active{background:#F4DC00; border-color:#F4DC00}
+.inq-done{margin:10px 0 0; padding:12px 13px; border-radius:11px; border:1px solid var(--ok);
+  background:var(--ok-soft); color:var(--ok); font-size:12px; font-weight:600; line-height:1.55; text-align:center}
+.inq-done b{display:block; margin-bottom:3px; font-size:13px; font-weight:700; letter-spacing:-.01em}
+.inq-done .inq-btn{margin-top:9px; width:100%}
 .inq-hint{margin:8px 0 0; font-size:10.5px; color:var(--ink-3); line-height:1.55}
 .inq-link{margin-top:9px; border:0; background:none; color:var(--red); font-size:11px; font-weight:700; padding:0; text-decoration:underline}
 .sheet{position:fixed; inset:0; z-index:130; display:flex; align-items:flex-end; justify-content:center;
@@ -346,6 +352,10 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 .sheet-row button{flex:1; padding:12px; border-radius:11px; border:1.5px solid var(--line); background:var(--card);
   color:var(--ink); font-size:13px; font-weight:700; font-family:inherit}
 .sheet-row button.primary{border-color:var(--red); color:var(--red)}
+.sheet-kakao{display:flex; align-items:center; justify-content:center; gap:6px; margin:10px 0 0; padding:13px 12px;
+  border-radius:11px; background:#FEE500; border:1.5px solid #FEE500; color:#191919; font-size:13.5px; font-weight:800;
+  text-decoration:none; font-family:inherit}
+.sheet-kakao:active{background:#F4DC00}
 .toast{position:fixed; left:16px; right:16px; bottom:calc(18px + env(safe-area-inset-bottom)); z-index:120;
   max-width:430px; margin:0 auto; padding:13px 16px; border-radius:13px;
   background:rgba(16,17,20,.96); color:#fff; font-size:12.5px; line-height:1.5; text-align:center;
@@ -394,6 +404,9 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 
 /* ── 공개 웹본: 상담 신청 접수 ── */
 .inq-btn[disabled]{opacity:.6; cursor:default}
+.inq-btn.kakao{grid-column:1 / -1; background:#FEE500; border-color:#FEE500; color:#191919; font-weight:800}
+.inq-btn.kakao:active{background:#F4DC00; border-color:#F4DC00}
+.inq-done .inq-btn{margin-top:9px; width:100%}
 .inq-done{margin-top:10px; padding:12px 13px; border-radius:11px; border:1px solid var(--ok);
   background:var(--ok-soft); color:var(--ok); font-size:12px; font-weight:600; line-height:1.55; text-align:center}
 .inq-done b{display:block; margin-bottom:3px; font-size:13px; font-weight:700; letter-spacing:-.01em}
@@ -403,6 +416,8 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 .inq-act:active{background:var(--line-2)}
 .inq-act.primary{background:var(--red); border-color:var(--red); color:#fff}
 .inq-act.primary:active{background:var(--red-hi)}
+.inq-act.kakao{background:#FEE500; border-color:#FEE500; color:#191919; font-weight:800}
+.inq-act.kakao:active{background:#F4DC00}
 </style>
 </head>
 <body>
@@ -580,11 +595,12 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
           </div>
           <div class="inq-btns">
             <button class="inq-btn primary" type="button" id="inqSubmit">견적 &amp; 추가할인 상담 신청하기</button>
-            <a class="inq-btn" id="inqCall" href="tel:01095514770">전화 걸기</a>
+            <a class="inq-btn kakao" id="inqKakao" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
             <button class="inq-btn" type="button" id="inqCopy">문의 내용 복사</button>
+            <a class="inq-btn" id="inqCall" href="tel:01095514770">전화 걸기</a>
           </div>
+          <p class="inq-hint" id="inqHint">성함·연락처를 남기고 ‘상담 신청하기’를 누르면 견적 내용이 대니 곽에게 바로 접수됩니다. 카카오톡 상담은 ‘문의 내용 복사’로 내용을 복사한 뒤 붙여넣어 보내주세요. (대니 곽 010-9551-4770)</p>
           <div class="inq-done" id="inqDone" hidden></div>
-          <p class="inq-hint" id="inqHint">성함·연락처를 남기고 ‘상담 신청하기’를 누르면 견적 내용이 대니 곽에게 바로 접수됩니다. (대니 곽 010-9551-4770)</p>
           <button type="button" class="inq-link" id="inqShow">문의 내용 보기</button>
         </div>
 
@@ -601,8 +617,9 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 <div class="sheet" id="inqSheet" hidden>
   <div class="sheet-in">
     <b>대니 곽에게 바로 문의하기</b>
-    <p class="sheet-tip">아래 방법 중 편한 것을 누르면 지금 견적 내용이 그대로 채워집니다.<br>성함·연락처를 먼저 입력하시면 더 빠르게 안내드릴 수 있어요. (대니 곽 010-9551-4770)</p>
+    <p class="sheet-tip">아래 방법 중 편한 것을 누르면 지금 견적 내용이 그대로 채워집니다.<br>카카오톡은 ‘문의 내용 복사’를 먼저 누른 뒤 열어서 붙여넣어 주세요. (대니 곽 010-9551-4770)</p>
     <div class="inq-acts">
+      <a class="inq-act kakao" id="inqKakaoSheet" href="https://open.kakao.com/me/danny100" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
       <a class="inq-act primary" id="inqMail" href="mailto:sungdo_kwok@kcc.co.kr">✉️ 이메일로 보내기</a>
       <a class="inq-act" id="inqSmsLink" href="sms:01095514770">💬 문자로 보내기</a>
       <a class="inq-act" id="inqTel" href="tel:01095514770">📞 전화 바로 걸기</a>
@@ -1133,6 +1150,7 @@ function toast(msg){
 }
 
 const ASK_PHONE = '01095514770';
+const KAKAO_CHAT = 'https://open.kakao.com/me/danny100';
 let custName = store.get('custName', '') || '';
 let custPhone = store.get('custPhone', '') || '';
 
@@ -1156,6 +1174,19 @@ function inqLines(){
 function refreshInq(){
   const a = el('inqSms');
   if(a) a.href = 'sms:' + ASK_PHONE + '?body=' + encodeURIComponent(inqLines());
+  const d = el('inqDone');
+  if(d) d.hidden = true;
+}
+
+/* 복사 직후: 바로 카카오톡 1:1 상담을 열어 붙여넣을 수 있게 */
+function showInqCopied(){
+  const box = el('inqDone');
+  if(!box) return;
+  box.innerHTML = '<b>✅ 견적 내용이 복사되었습니다</b>'
+    + '아래 카카오톡 1:1 상담을 열어 붙여넣으면 대니 곽이 바로 확인합니다.'
+    + '<a class="inq-btn kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>';
+  box.hidden = false;
+  if(box.scrollIntoView) setTimeout(() => box.scrollIntoView({block: 'center', behavior: 'smooth'}), 60);
 }
 
 function copyText(text){
@@ -1199,6 +1230,8 @@ if(inqSmsEl){
 
 function openInqSheet(){
   el('inqText').textContent = inqLines();
+  const cp = el('inqSheetCopy');
+  if(cp && cp.textContent !== inqSheetCopyLabel) cp.textContent = inqSheetCopyLabel;
   el('inqSheet').hidden = false;
 }
 
@@ -1206,7 +1239,7 @@ const inqCopyEl = el('inqCopy');
 if(inqCopyEl){
   inqCopyEl.addEventListener('click', () => {
     copyText(inqLines()).then(ok => {
-      if(ok) toast('문의 내용이 복사되었습니다. 카톡으로 대니 곽에게 보내주세요!');
+      if(ok){ showInqCopied(); toast('문의 내용이 복사되었습니다. 카톡으로 대니 곽에게 보내주세요!'); }
       else openInqSheet();
     });
   });
@@ -1216,10 +1249,11 @@ if(inqShowEl) inqShowEl.addEventListener('click', openInqSheet);
 const inqSheetCloseEl = el('inqSheetClose');
 if(inqSheetCloseEl) inqSheetCloseEl.addEventListener('click', () => { el('inqSheet').hidden = true; });
 const inqSheetCopyEl = el('inqSheetCopy');
+const inqSheetCopyLabel = inqSheetCopyEl ? inqSheetCopyEl.textContent : '복사';
 if(inqSheetCopyEl){
   inqSheetCopyEl.addEventListener('click', () => {
     copyText(el('inqText').textContent).then(ok => {
-      if(ok){ el('inqSheet').hidden = true; toast('문의 내용이 복사되었습니다. 카톡으로 대니 곽에게 보내주세요!'); }
+      if(ok){ inqSheetCopyEl.textContent = '복사 완료 ✓'; toast('복사되었습니다. 위 카카오톡 버튼으로 붙여넣어 보내주세요!'); }
       else { el('inqText').focus(); toast('내용을 길게 눌러 복사해 주세요.'); }
     });
   });
@@ -1264,7 +1298,8 @@ function showInqDone(){
   const box = el('inqDone');
   if(!box) return;
   box.innerHTML = '<b>✅ 상담 신청이 접수되었습니다!</b>'
-    + '대니 곽이 확인 후 곧 연락드리겠습니다.<br>급하시면 아래 ‘전화 걸기(010-9551-4770)’를 눌러주세요.';
+    + '대니 곽이 확인 후 곧 연락드리겠습니다.<br>급하시면 아래 카카오톡 1:1 상담으로 바로 말씀해 주세요.'
+    + '<a class="inq-btn kakao" href="' + KAKAO_CHAT + '" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>';
   box.hidden = false;
   if(box.scrollIntoView) setTimeout(function(){ box.scrollIntoView({block:'center', behavior:'smooth'}); }, 60);
 }
