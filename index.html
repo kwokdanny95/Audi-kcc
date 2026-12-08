@@ -95,7 +95,25 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
 .hero-carslot::before{content:""; position:absolute; left:10%; right:4%; bottom:-2px; height:16px;
   background:radial-gradient(50% 50% at 50% 50%,rgba(0,0,0,.9),rgba(0,0,0,0) 74%); filter:blur(4px)}
 
-.pills{display:flex; gap:8px; margin-top:15px}
+.hero-deal{position:relative; display:flex; align-items:center; gap:11px; margin-top:16px;
+  padding:13px 14px; border-radius:14px; overflow:hidden; text-decoration:none; color:#fff;
+  background:linear-gradient(98deg,#e4264d 0%,#bb0a30 54%,#93071f 100%);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:0 14px 30px -16px rgba(228,38,77,.9), inset 0 1px 0 rgba(255,255,255,.24)}
+.hero-deal::after{content:""; position:absolute; inset:0; pointer-events:none;
+  background:linear-gradient(108deg,transparent 32%,rgba(255,255,255,.30) 47%,transparent 62%);
+  transform:translateX(-70%); animation:dealSweep 4.6s ease-in-out infinite}
+@keyframes dealSweep{0%,68%{transform:translateX(-70%)}100%{transform:translateX(130%)}}
+@media (prefers-reduced-motion: reduce){ .hero-deal::after{animation:none} }
+.hero-deal .hd-tag{flex:none; align-self:flex-start; font-size:10.5px; font-weight:800; letter-spacing:.02em;
+  padding:6px 8px; border-radius:7px; background:#0b0c0e; color:#fff; white-space:nowrap}
+.hero-deal .hd-body{min-width:0; flex:1}
+.hero-deal b{display:block; font-size:17px; line-height:1.26; letter-spacing:-.04em; font-weight:800; color:#fff}
+.hero-deal b em{font-style:normal; color:#ffe27a}
+.hero-deal .hd-sub{display:block; margin-top:4px; font-size:11.5px; line-height:1.45; color:rgba(255,255,255,.9)}
+.hero-deal .hd-go{flex:none; font-size:12px; font-weight:800; white-space:nowrap; letter-spacing:-.02em;
+  padding:7px 9px; border-radius:8px; background:rgba(0,0,0,.28)}
+.pills{display:flex; gap:8px; margin-top:12px}
 .pill{flex:1; min-width:0; display:flex; align-items:baseline; gap:6px; padding:9px 11px; border-radius:12px;
   background:rgba(255,255,255,.085); border:1px solid rgba(255,255,255,.15);
   -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px)}
@@ -340,13 +358,14 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
 @media (min-width:760px){
   .hero-in{padding:calc(18px + env(safe-area-inset-top)) 26px 24px;
     display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); column-gap:24px;
-    grid-template-areas:"top top" "main car" "pills car"; align-items:start}
+    grid-template-areas:"top top" "main car" "deal car" "pills car"; align-items:start}
   .hero-top{grid-area:top}
   .hero-main{grid-area:main; margin-top:26px; max-width:520px}
   .hero-title{font-size:38px}
   .hero-carslot{grid-area:car; margin:0 -30px 0 0; align-self:end; justify-self:end; width:118%; max-width:720px}
   .hero-rings{width:520px; top:-40px; right:-80px}
-  .pills{grid-area:pills; margin-top:24px; max-width:520px}
+  .hero-deal{grid-area:deal; max-width:520px}
+  .pills{grid-area:pills; margin-top:18px; max-width:520px}
   .hero-sub{font-size:13px}
   .steps{gap:12px}
   .rail{flex-wrap:wrap; overflow:visible; padding:2px 14px 2px}
@@ -388,6 +407,15 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
       <h1 class="hero-title">지금 출고 가능한<br><em>아우디</em>를 고르세요</h1>
       <p class="hero-sub">차종 → 트림 → 색상, 세 번의 선택이면 끝.</p>
     </div>
+
+    <a class="hero-deal" id="heroDeal" href="#inqBlock">
+      <span class="hd-tag">🔥 추가 할인</span>
+      <span class="hd-body">
+        <b>기본 프로모션 외 <em>추가 할인 대폭!</em></b>
+        <span class="hd-sub">표시 금액은 시작가입니다. 최대 할인가는 꼭 견적 문의 주세요.</span>
+      </span>
+      <span class="hd-go">문의 →</span>
+    </a>
 
     <div class="pills">
       <div class="pill"><span>전체</span><b class="num" id="sTotal">–</b></div>
@@ -522,7 +550,7 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
         <p class="doc-note">※ 기본 프로모션 외 추가 할인(재구매·법인·전문직·다자녀·장애인·렌터카·금융 등)은 문의 시 추가 안내드립니다.</p>
         <p class="doc-note">※ 참고용 현금 견적서이며, 실제 등록 조건 및 재고·프로모션에 따라 달라질 수 있습니다.</p>
 
-        <div class="inq">
+        <div class="inq" id="inqBlock">
           <div class="inq-head">
             <b>이 견적으로 문의하기</b>
             <span>성함과 연락처를 남기면 대니 곽이 직접 연락드립니다.</span>
@@ -1091,6 +1119,19 @@ if(inqSheetCopyEl){
 }
 
 refreshInq();
+
+const heroDealEl = el('heroDeal');
+if(heroDealEl){
+  heroDealEl.addEventListener('click', (e) => {
+    e.preventDefault();
+    showTab('quote');
+    setTimeout(() => {
+      const t = el('inqBlock');
+      if(t && t.scrollIntoView) t.scrollIntoView({block: 'center', behavior: 'smooth'});
+      else { const p = el('priceIn'); if(p && p.scrollIntoView) p.scrollIntoView({block: 'center', behavior: 'smooth'}); }
+    }, 90);
+  });
+}
 
 /* boot */
 renderAll();
