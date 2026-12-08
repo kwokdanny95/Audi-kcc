@@ -390,18 +390,19 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
   letter-spacing:.2em; text-transform:uppercase; color:rgba(255,255,255,.46)}
 .lounge-title{margin:6px 0 0; font-size:18px; font-weight:800; letter-spacing:-.04em; color:#fff}
 .lounge-sub{margin:5px 0 0; font-size:11.5px; line-height:1.55; color:rgba(255,255,255,.6)}
-.lounge-body{display:flex; align-items:center; gap:13px; margin-top:13px}
-.lounge-qr{flex:none; display:block; width:104px; height:104px; padding:5px; border-radius:10px;
+.lounge-body{display:grid; grid-template-columns:96px minmax(0,1fr); gap:12px; align-items:center; margin-top:13px}
+.lounge-qr{display:block; width:96px; height:96px; padding:5px; border-radius:10px;
   background:#fff; border:1px solid rgba(255,255,255,.22)}
 .lounge-qr img{display:block; width:100%; height:100%; border-radius:6px}
-.lounge-side{min-width:0; flex:1; display:flex; flex-direction:column; gap:7px}
-.lounge-go{display:flex; align-items:center; justify-content:center; gap:6px; padding:12px 10px; border-radius:11px;
-  background:#FEE500; color:#191919; font-size:13px; font-weight:800; text-decoration:none; letter-spacing:-.02em}
+.lounge-side{min-width:0; display:flex; flex-direction:column; gap:7px}
+.lounge-go{display:flex; align-items:center; justify-content:center; gap:6px; padding:11px 8px; border-radius:11px;
+  background:#FEE500; color:#191919; font-size:12.5px; font-weight:800; text-decoration:none; letter-spacing:-.02em}
 .lounge-go:active{background:#F4DC00}
 .lounge-hint{margin:0; font-size:10.5px; line-height:1.5; color:rgba(255,255,255,.5)}
 @media (min-width:560px){
   .lounge-in{padding:20px 22px}
   .lounge-title{font-size:21px}
+  .lounge-body{grid-template-columns:124px minmax(0,1fr)}
   .lounge-qr{width:124px; height:124px}
   .lounge-go{font-size:13.5px}
 }
