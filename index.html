@@ -223,8 +223,8 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
   -webkit-user-select:none; user-select:none}
 .vwrap>img.cur{opacity:0; transition:opacity .3s ease}
 .vwrap>img.cur.on{opacity:1}
-.vnoph{aspect-ratio:1106/476; height:auto; display:grid; place-items:center; border-radius:10px; color:#d4d9de; font-weight:800;
-  letter-spacing:.16em; font-size:15px; background:linear-gradient(140deg,#15171b,#2a2e35)}
+.vnoph{aspect-ratio:1106/476; height:auto; display:grid; place-items:center; border-radius:10px; color:#d4d9de; font-weight:700;
+  letter-spacing:.02em; font-size:13px; background:linear-gradient(140deg,#15171b,#2a2e35)}
 .qthumb{display:block; width:100%; height:auto; aspect-ratio:1106/476; object-fit:cover; margin:-2px 0 10px;
   border-radius:11px; background:radial-gradient(80% 70% at 50% 100%,#ffffff 0%,#eef0f3 70%,#e6e8ec 100%)}
 .vtag{position:absolute; top:11px; right:12px; font-size:10px; font-weight:700; letter-spacing:.02em;
@@ -913,7 +913,7 @@ function paintResult(){
       '<img class="cur" src="' + ph + '" alt="Audi ' + fam.label + ' ' + (it.extName || it.ext) + '"' +
       ' loading="eager" decoding="async"' + fallback + '></div>';
   } else {
-    stage = '<div class="vnoph">' + fam.label + '</div>';
+    stage = '<div class="vnoph">' + fam.label + ' · 공식 이미지 준비 중</div>';
   }
   lastPhoto = ph;
   host.innerHTML =
