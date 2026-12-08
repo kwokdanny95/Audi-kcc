@@ -1232,8 +1232,10 @@ if(heroDealEl){
 }
 
 
-/* ── 공개 웹본: 상담 신청을 FormSubmit으로 바로 접수 (sms: 는 카톡 인앱에서 막힘) ── */
-const INQ_ENDPOINT = 'https://formsubmit.co/ajax/sungdo_kwok@kcc.co.kr';
+/* ── 공개 웹본: 상담 신청을 Web3Forms로 바로 접수 (sms: 는 카톡 인앱에서 막힘) ── */
+const INQ_ENDPOINT = 'https://api.web3forms.com/submit';
+const INQ_KEY = '5155a253-c352-4498-ab59-c6318b7a5f00';
+const INQ_FROM = '아우디 KCC 대니곽 웹사이트';
 
 function inqVehicle(){
   const v = curVeh;
@@ -1303,9 +1305,10 @@ if(inqSubmitEl){
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({
-        _subject: '[아우디 KCC 대니곽] 신규 견적 문의 - ' + name,
-        _captcha: 'false',
-        _template: 'table',
+        'access_key': INQ_KEY,
+        'subject': '[아우디 KCC 대니곽] 신규 견적 문의 - ' + name,
+        'from_name': INQ_FROM,
+        'botcheck': false,
         '성함': name,
         '연락처': phone,
         '선택차량': inqVehicle(),
@@ -1319,8 +1322,7 @@ if(inqSubmitEl){
         let data = {};
         try { data = JSON.parse(txt); } catch(e) { data = {}; }
         window.__inqLast = { status: res.status, body: data, raw: txt.slice(0, 400) };
-        const okFlag = String(data.success || '').toLowerCase() === 'true';
-        if(res.ok && okFlag){ showInqDone(); toast('상담 신청이 접수되었습니다. 곧 연락드리겠습니다!'); }
+        if(res.ok && data && data.success === true){ showInqDone(); toast('상담 신청이 접수되었습니다!'); }
         else { inqFallback(); }
       });
     }).catch(function(err){
