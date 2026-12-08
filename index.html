@@ -757,7 +757,7 @@ function paintTrims(){
     b.title = t.name;
     const price = t.price
       ? '<span class="tp num">' + manwon(t.price) + '<small>만원</small></span>' +
-        (t.sale ? '<span class="tpromo num">12월 프로모션 −' + manwon(t.promo) + '만 · 적용 ' + manwon(t.sale) + '만</span>' : '')
+        (t.sale ? '<span class="tpromo num">−' + manwon(t.promo) + '만 → ' + manwon(t.sale) + '만</span>' : '')
       : '<span class="tp" style="font-size:12px;color:var(--ink-3)">정가 확인</span>';
     b.innerHTML = '<span class="tn">' + t.name + '</span>' + price +
       '<span class="tc"><b>배정가능 ' + t.book + '</b> · 색상 ' + t.colors + '가지</span>';
