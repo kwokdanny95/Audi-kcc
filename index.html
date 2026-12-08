@@ -217,9 +217,15 @@ code{font-family:"JetBrains Mono",ui-monospace,monospace}
   radial-gradient(80% 70% at 50% 100%, #ffffff 0%, #eef0f3 70%, #e6e8ec 100%);
   padding:12px 14px 8px}
 @media (prefers-color-scheme: dark){ .vstage{background:radial-gradient(80% 70% at 50% 100%,#fbfcfd 0%,#eceef2 70%,#e2e5ea 100%)} }
-.vstage img{display:block; width:100%; height:158px; object-fit:contain}
+.vwrap{position:relative; width:100%; height:158px}
+.vwrap>img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:1;
+  -webkit-user-select:none; user-select:none}
+.vwrap>img.cur{opacity:0; transition:opacity .3s ease}
+.vwrap>img.cur.on{opacity:1}
 .vnoph{height:158px; display:grid; place-items:center; border-radius:10px; color:#d4d9de; font-weight:800;
   letter-spacing:.16em; font-size:15px; background:linear-gradient(140deg,#15171b,#2a2e35)}
+.qthumb{display:block; width:100%; height:88px; object-fit:contain; margin:-2px 0 10px;
+  border-radius:11px; background:radial-gradient(80% 70% at 50% 100%,#ffffff 0%,#eef0f3 70%,#e6e8ec 100%)}
 .vtag{position:absolute; top:11px; right:12px; font-size:10px; font-weight:700; letter-spacing:.02em;
   color:var(--ink-2); background:rgba(255,255,255,.82); border:1px solid rgba(16,17,20,.08);
   border-radius:999px; padding:3px 8px; -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px)}
@@ -373,7 +379,7 @@ input:focus{outline:2px solid var(--red); outline-offset:1px; border-color:trans
   .swatches{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
   .vehicle{display:grid; grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr); align-items:stretch}
   .vstage{display:flex; align-items:center; padding:16px}
-  .vstage img{height:236px}
+  .vwrap{height:236px}
   .vnoph{height:236px; width:100%}
   .vbody{padding:20px 22px 22px; display:flex; flex-direction:column; justify-content:center}
   .vname{font-size:21px}
@@ -825,20 +831,49 @@ function paintColors(){
 }
 
 /* ── render: 선택 결과 카드 ── */
+/* 차량 사진: 색상별 렌더가 images/colors/<차종>_<외장코드>.jpg 에 있다 */
+function photoFor(fam, ext){
+  if(!fam || !fam.img) return null;
+  return 'images/colors/' + fam.id + '_' + ext + '.jpg';
+}
+const preloaded = {};
+function preloadColors(famId){
+  if(!famId || preloaded[famId]) return;
+  preloaded[famId] = 1;
+  (byFam[famId] || []).forEach(r => {
+    const im = new Image();
+    im.src = 'images/colors/' + famId + '_' + r.ext + '.jpg';
+  });
+}
+
+let lastPhoto = null;
+
 function paintResult(){
   const host = el('result');
   const it = currentGroup();
   if(!it){
+    lastPhoto = null;
     host.innerHTML = '<div class="empty">선택할 수 있는 차량이 없습니다.<br>위 조건을 바꾸거나 “배정가능 차량만”을 해제해 보세요.</div>';
     return;
   }
   const fam = famById[it.fam] || {label: '', kind: ''};
-  const photo = fam.img
-    ? '<img src="' + fam.img + '" alt="Audi ' + fam.label + '" loading="lazy" decoding="async">'
-    : '<div class="vnoph">' + fam.label + '</div>';
+  const ph = photoFor(fam, it.ext) || fam.img || null;
+  let stage;
+  if(ph){
+    const fallback = fam.img ? ' onerror="this.onerror=null;this.src=\'' + fam.img + '\'"' : '';
+    const prev = (lastPhoto && lastPhoto !== ph)
+      ? '<img src="' + lastPhoto + '" alt="" decoding="async">'
+      : '';
+    stage = '<div class="vwrap">' + prev +
+      '<img class="cur" src="' + ph + '" alt="Audi ' + fam.label + ' ' + (it.extName || it.ext) + '"' +
+      ' loading="eager" decoding="async"' + fallback + '></div>';
+  } else {
+    stage = '<div class="vnoph">' + fam.label + '</div>';
+  }
+  lastPhoto = ph;
   host.innerHTML =
     '<article class="vehicle">' +
-      '<div class="vstage">' + photo + '<span class="vtag">' + it.year + '년식</span></div>' +
+      '<div class="vstage">' + stage + '<span class="vtag">' + it.year + '년식</span></div>' +
       '<div class="vbody">' +
         '<p class="vkick">' + fam.label + (fam.kind ? ' · ' + fam.kind : '') + '</p>' +
         '<h2 class="vname">' + selTrim + '</h2>' +
@@ -863,6 +898,10 @@ function paintResult(){
       '</div>' +
     '</article>';
   host.querySelector('.vcta').addEventListener('click', () => pickVehicle());
+  const cur = host.querySelector('.vwrap>img.cur');
+  if(cur){
+    requestAnimationFrame(() => requestAnimationFrame(() => cur.classList.add('on')));
+  }
 }
 
 function paintHints(){
@@ -880,6 +919,7 @@ function renderAll(){
 /* 단계별로 필요한 부분만 다시 그려 가로 스크롤 위치와 화면을 유지한다 */
 function renderFrom(step){
   ensureSelection();
+  preloadColors(selFam);
   if(step <= 2) paintTrims();
   paintColors();
   paintResult();
@@ -914,7 +954,10 @@ function colorHtml(it){
 }
 
 function paintQuotePick(it){
+  const fam = famById[it.fam] || {};
+  const ph = photoFor(fam, it.ext) || fam.img || null;
   el('qPick').innerHTML =
+    (ph ? '<img class="qthumb" src="' + ph + '" alt="Audi ' + (fam.label || '') + ' ' + (it.extName || it.ext) + '" decoding="async">' : '') +
     '<b>' + selTrim + '</b>' +
     '<div class="vmeta">' +
       colorHtml(it) +
